@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Surprise</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #1a1a1a;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+        }
+
+        #overlay {
+            text-align: center;
+            transition: opacity 1s ease;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            background: #ff4757;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            box-shadow: 0 4px 15px rgba(255, 71, 87, 0.3);
+        }
+
+        #message {
+            display: none;
+            color: #ffffff;
+            text-align: center;
+            animation: fadeIn 2s ease-in;
+        }
+
+        h1 {
+            font-size: 4rem;
+            margin: 0;
+            background: linear-gradient(to right, #ff4757, #ffa502);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="overlay">
+        <button onclick="revealMessage()">Click to Enter</button>
+    </div>
+
+    <div id="message">
+        <h1>Happy Birthday, Sandy! 🎂</h1>
+        <p style="font-size: 1.5rem;">Hope your day is legendary.</p>
+    </div>
+
+    <script>
+        function revealMessage() {
+            document.getElementById('overlay').style.display = 'none';
+            const msg = document.getElementById('message');
+            msg.style.display = 'block';
+            
+            // Optional: Log execution for debugging
+            console.log("Surprise triggered.");
+        }
+    </script>
+</body>
+</html>
